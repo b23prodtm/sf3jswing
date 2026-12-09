@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Bump current modules to the next `x.N.0` and rename their directories:
+  kernel `1.4.0`, framework `4.7.0`, game `0.10.0`, IMC Browser `2.6.0`,
+  ImageMultiConverter `2.4.0`, JXA test `0.3.0`. Archives `1.3.5` and `4.6.7`
+  are unchanged. SourceForge archive download names stay historical.
+- Add an opt-in Java 8 `WorkScheduler` to the kernel and a framework
+  `BackgroundWork` entry point. `ThreadWorks` FIFO behavior is unchanged.
+  `ModelAnimBrowser.runOffEdt` exposes a timeout for THEGAME AnimsBrowser.
+  IMC Browser and ImageMultiConverter can call `BackgroundWork` without
+  joining that FIFO queue.
 - Port the game module to the 4.6.8 framework API (`RenderingSceneGL`, viewport
   option names, `FileHelper` store directory, instance gamepad handler) so it
   compiles on JDK 17.

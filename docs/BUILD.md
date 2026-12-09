@@ -7,7 +7,7 @@ repository root.
 ```sh
 export JAVA_HOME=/path/to/jdk-17
 export PATH="$JAVA_HOME/bin:$PATH"
-cd legacy-sourceforge/sf3jswing-jigaxtended-4.6.8/sf3jswing-jigaxtended-4.6.8
+cd legacy-sourceforge/sf3jswing-jigaxtended-4.7.0/sf3jswing-jigaxtended-4.7.0
 ant compile
 ```
 
@@ -54,8 +54,11 @@ ImageIO provider supplies it, but no longer applies the historical JAI-specific
 TIFF metadata/EXIF adjustments. The legacy JDIC tray backend is removed; the
 standard AWT `SystemTray` backend remains and falls back to an in-window notice
 when the desktop tray is unavailable.
-Framework model/image loading uses the kernel's blocking `ThreadWorks` API,
-which does not expose a timeout.
+Framework model/image loading still uses the kernel's blocking `ThreadWorks`
+FIFO API, which has no timeout. Opt-in detached work with a positive timeout
+is available through `ThreadWorks.callDetached`, `BackgroundWork`, and
+`ModelAnimBrowser.runOffEdt`. Those calls do not join the FIFO queue. See
+`docs/MODERNIZATION-BETA.md`.
 The game now loads Connector/J 9.7.0 through `com.mysql.cj.jdbc.Driver`;
 database connectivity to the historical remote endpoint has not been tested.
 The game reads its SQL user/password from `SF3JSWING_SQL_USER_RW`,
@@ -86,12 +89,12 @@ Build status on Temurin 17, using the module's `ant build-jar` target:
 
 | Module | Result | Remaining issue |
 |---|---|---|
-| Kernel 1.3.6 | Successful | Its jar and the framework's expected kernel bundle currently need to be staged into the next module's `lib/` directories. |
-| Jigaxtended 4.6.8 | Successful | Same staging requirement for consumers. |
-| ImageMultiConverter 2.3.9 | Successful | Packages an unsigned Linux amd64 jar; GUI/image conversion behavior has not been exercised. |
-| The Game 0.9.10 | Fails | UPnP classes are absent; game references also mismatch the available kernel/framework APIs, including rendering-scene and sound methods. |
-| IMC Browser 2.5.1 | Successful | `ant build-jar` compiles and packages on Temurin 17/Linux amd64 after staging unsigned kernel/framework jars. eSellerate validation/demo UI are disabled; no compiler errors remain. Xvfb launch stays alive but reports missing JXA runtime resources; camera is unavailable. |
-| JXA test 0.2.0 | Not yet verified | Requires the staged kernel/framework jars. |
+| Kernel 1.4.0 | Successful | Its jar and the framework's expected kernel bundle currently need to be staged into the next module's `lib/` directories. |
+| Jigaxtended 4.7.0 | Successful | Same staging requirement for consumers. |
+| ImageMultiConverter 2.4.0 | Successful | Packages an unsigned Linux amd64 jar; GUI/image conversion behavior has not been exercised. |
+| The Game 0.10.0 | Fails | UPnP classes are absent; game references also mismatch the available kernel/framework APIs, including rendering-scene and sound methods. |
+| IMC Browser 2.6.0 | Successful | `ant build-jar` compiles and packages on Temurin 17/Linux amd64 after staging unsigned kernel/framework jars. eSellerate validation/demo UI are disabled; no compiler errors remain. Xvfb launch stays alive but reports missing JXA runtime resources; camera is unavailable. |
+| JXA test 0.3.0 | Not yet verified | Requires the staged kernel/framework jars. |
 
 The browser's Share action copies the selected images/files to the clipboard
 and opens Facebook or Google Photos in the system browser. The user completes
@@ -135,4 +138,6 @@ the local extension/runtime packaging failures and repeat the UI test before
 claiming Phase 2 complete.
 
 The archived Jigaxtended 4.6.7 sources remain unchanged. Only the current
-4.6.8 framework sources have been migrated.
+4.7.0 framework sources have been migrated. Directory names follow
+`co.prj.version.impl` (`x.N.0`); the 4.6.7 and kernel 1.3.5 archives keep
+their historical version numbers.
